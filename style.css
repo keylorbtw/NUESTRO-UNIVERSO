@@ -1,0 +1,586 @@
+/* ============================================================
+   NUESTRO UNIVERSO — Keylor & Antonella
+   Tokens: fondo #05030F · nebulosa #150A2E · violeta #3D1A78
+           lila #E0B0FF · rosa #FF8FB8 · dorado #FFE9A8
+   ============================================================ */
+
+:root{
+  --vacio: #05030F;
+  --nebulosa: #150A2E;
+  --violeta: #3D1A78;
+  --violeta-claro: #6B3FB8;
+  --lila: #E0B0FF;
+  --rosa: #FF8FB8;
+  --dorado: #FFE9A8;
+  --blanco-suave: #F4EEFF;
+
+  --display: 'Cormorant Garamond', serif;
+  --cuerpo: 'Quicksand', sans-serif;
+
+  --sombra-glow-rosa: 0 0 30px rgba(255,143,184,0.45);
+  --sombra-glow-lila: 0 0 30px rgba(224,176,255,0.4);
+  --sombra-glow-dorado: 0 0 40px rgba(255,233,168,0.55);
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{ animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+*{ margin:0; padding:0; box-sizing:border-box; }
+
+html{ scroll-behavior: smooth; }
+
+body{
+  background: radial-gradient(ellipse at 50% 0%, var(--nebulosa) 0%, var(--vacio) 55%, #020108 100%);
+  color: var(--blanco-suave);
+  font-family: var(--cuerpo);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+  cursor: default;
+}
+
+::selection{ background: var(--violeta); color: var(--blanco-suave); }
+
+/* ---------- Fondo: canvas de estrellas ---------- */
+#canvas-estrellas{
+  position: fixed; inset: 0; width: 100%; height: 100%;
+  z-index: 0; pointer-events: none;
+}
+
+#nebulosas{
+  position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+}
+#nebulosas::before, #nebulosas::after{
+  content: ""; position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.35;
+  animation: deriva-nebulosa 38s ease-in-out infinite alternate;
+}
+#nebulosas::before{
+  width: 50vw; height: 50vw; top: -10%; left: -10%;
+  background: radial-gradient(circle, var(--violeta-claro), transparent 70%);
+}
+#nebulosas::after{
+  width: 45vw; height: 45vw; bottom: -15%; right: -10%;
+  background: radial-gradient(circle, var(--rosa), transparent 70%);
+  animation-delay: 5s;
+}
+@keyframes deriva-nebulosa{
+  0%{ transform: translate(0,0) scale(1); }
+  100%{ transform: translate(6%, 4%) scale(1.15); }
+}
+
+/* ---------- Cursor con resplandor (parallax suave) ---------- */
+#cursor-glow{
+  position: fixed; width: 280px; height: 280px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(224,176,255,0.08), transparent 70%);
+  pointer-events: none; z-index: 1; transform: translate(-50%,-50%);
+  transition: opacity 0.3s ease; opacity: 0;
+}
+@media (hover: hover){ #cursor-glow{ opacity: 1; } }
+
+/* ---------- Nave espacial ---------- */
+#nave-espacial{
+  position: fixed; top: 12%; left: -10%; font-size: 2.2rem; z-index: 2;
+  pointer-events: none; filter: drop-shadow(0 0 12px rgba(224,176,255,0.6));
+  animation: viaje-nave 46s linear infinite;
+  transform: rotate(90deg);
+}
+@keyframes viaje-nave{
+  0%{ left: -10%; top: 10%; opacity: 0; }
+  5%{ opacity: 1; }
+  50%{ top: 55%; left: 55%; }
+  95%{ opacity: 1; }
+  100%{ left: 115%; top: 75%; opacity: 0; }
+}
+
+/* ---------- Corazones flotantes ---------- */
+#corazones-flotantes{ position: fixed; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+.corazon-flotante{
+  position: absolute; bottom: -5%; font-size: 1rem; opacity: 0;
+  color: var(--rosa); animation: flotar-corazon linear infinite;
+}
+@keyframes flotar-corazon{
+  0%{ transform: translateY(0) translateX(0) rotate(0deg) scale(0.8); opacity: 0; }
+  10%{ opacity: 0.7; }
+  90%{ opacity: 0.5; }
+  100%{ transform: translateY(-110vh) translateX(var(--drift, 30px)) rotate(20deg) scale(1.1); opacity: 0; }
+}
+
+/* ---------- Lluvia de estrellas ---------- */
+#lluvia-estrellas{ position: fixed; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+.estrella-fugaz{
+  position: absolute; width: 2px; height: 2px; background: var(--blanco-suave);
+  border-radius: 50%; opacity: 0;
+  box-shadow: 0 0 6px 1px rgba(255,255,255,0.8);
+  animation: cruzar-cielo 1.4s ease-in forwards;
+}
+.estrella-fugaz::before{
+  content: ""; position: absolute; top: 50%; right: 0; height: 1px; width: 120px;
+  background: linear-gradient(to left, rgba(255,255,255,0.9), transparent);
+  transform: translateY(-50%);
+}
+@keyframes cruzar-cielo{
+  0%{ transform: translate(0,0); opacity: 0; }
+  10%{ opacity: 1; }
+  100%{ transform: translate(-380px, 380px); opacity: 0; }
+}
+
+/* ============================================================
+   LAYOUT GENERAL
+   ============================================================ */
+#main-content{ position: relative; z-index: 3; }
+
+section{
+  min-height: 100vh; display: flex; flex-direction: column; align-items: center;
+  justify-content: center; text-align: center; padding: 6rem 1.5rem; position: relative;
+}
+
+.eyebrow{
+  font-family: var(--cuerpo); font-size: 0.78rem; letter-spacing: 0.18em;
+  text-transform: lowercase; color: var(--lila); opacity: 0.75; margin-bottom: 1.2rem;
+  font-weight: 500;
+}
+
+.titulo-seccion{
+  font-family: var(--display); font-weight: 600; font-size: clamp(2rem, 5vw, 3.2rem);
+  color: var(--blanco-suave); margin-bottom: 2.5rem;
+}
+
+/* ---------- HERO ---------- */
+#hero{ padding-top: 4rem; }
+
+.titulo-principal{
+  font-family: var(--display); font-weight: 700; font-style: normal;
+  font-size: clamp(2.4rem, 7vw, 4.6rem); line-height: 1.15;
+  background: linear-gradient(135deg, var(--blanco-suave) 20%, var(--lila) 55%, var(--rosa) 90%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  text-shadow: none; margin-bottom: 1.4rem; max-width: 18ch;
+  animation: aparicion-suave 1.4s ease-out both;
+}
+.corazon-titulo{
+  display: inline-block; animation: latido 1.8s ease-in-out infinite;
+  -webkit-text-fill-color: initial; background: none;
+}
+@keyframes latido{
+  0%,100%{ transform: scale(1); } 50%{ transform: scale(1.18); }
+}
+
+.subtitulo{
+  font-family: var(--display); font-style: italic; font-size: clamp(1.05rem, 2.2vw, 1.4rem);
+  color: var(--blanco-suave); opacity: 0.85; max-width: 36ch; margin-bottom: 3rem;
+  animation: aparicion-suave 1.4s ease-out 0.25s both;
+}
+
+@keyframes aparicion-suave{
+  from{ opacity: 0; transform: translateY(18px); }
+  to{ opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Constelaciones ---------- */
+.constelaciones{
+  display: flex; gap: clamp(1rem, 6vw, 5rem); justify-content: center; align-items: center;
+  flex-wrap: wrap; margin-bottom: 3rem;
+}
+.constelacion{ width: 240px; height: 105px; overflow: visible; }
+.constelacion .linea-const{
+  stroke: var(--lila); stroke-width: 1; opacity: 0.45; stroke-dasharray: 3 4;
+}
+.constelacion .punto-const{
+  fill: var(--blanco-suave); filter: drop-shadow(0 0 4px var(--lila));
+  animation: titilar 2.6s ease-in-out infinite;
+}
+.constelacion .nombre-const{
+  font-family: var(--display); font-style: italic; font-size: 1.3rem; fill: var(--rosa);
+  letter-spacing: 0.04em;
+}
+@keyframes titilar{
+  0%,100%{ opacity: 0.55; } 50%{ opacity: 1; }
+}
+
+.scroll-indicador{
+  display: flex; flex-direction: column; align-items: center; gap: 0.6rem;
+  font-size: 0.72rem; letter-spacing: 0.15em; color: var(--lila); opacity: 0.6;
+  position: absolute; bottom: 2.5rem;
+  animation: aparicion-suave 1.4s ease-out 0.6s both;
+}
+.scroll-linea{
+  width: 1px; height: 40px; background: linear-gradient(to bottom, var(--lila), transparent);
+  position: relative; overflow: hidden;
+}
+.scroll-linea::after{
+  content:""; position: absolute; top: 0; left: 0; width: 100%; height: 12px; background: var(--rosa);
+  animation: caer-linea 1.8s ease-in-out infinite;
+}
+@keyframes caer-linea{
+  0%{ transform: translateY(-100%); } 100%{ transform: translateY(140%); }
+}
+
+/* ============================================================
+   CONTADOR DE TIEMPO
+   ============================================================ */
+.estrella-binaria{
+  position: relative; width: 220px; height: 220px; margin: 1rem 0 3rem;
+  display: flex; align-items: center; justify-content: center;
+}
+.orbita-linea{
+  position: absolute; width: 100%; height: 100%; border: 1px dashed rgba(224,176,255,0.25);
+  border-radius: 50%;
+}
+.cuerpo{
+  position: absolute; width: 64px; height: 64px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--display); font-size: 1.4rem; font-weight: 600; color: var(--vacio);
+}
+.cuerpo-k{
+  background: radial-gradient(circle at 35% 30%, #fff, var(--rosa) 60%, var(--violeta-claro));
+  box-shadow: var(--sombra-glow-rosa);
+  animation: orbitar-k 14s linear infinite;
+}
+.cuerpo-a{
+  background: radial-gradient(circle at 35% 30%, #fff, var(--lila) 60%, var(--violeta));
+  box-shadow: var(--sombra-glow-lila);
+  animation: orbitar-a 14s linear infinite;
+}
+@keyframes orbitar-k{
+  0%{ transform: rotate(0deg) translateX(100px) rotate(0deg); }
+  100%{ transform: rotate(360deg) translateX(100px) rotate(-360deg); }
+}
+@keyframes orbitar-a{
+  0%{ transform: rotate(180deg) translateX(100px) rotate(-180deg); }
+  100%{ transform: rotate(540deg) translateX(100px) rotate(-540deg); }
+}
+
+.contador-grid{
+  display: flex; gap: clamp(0.6rem, 2vw, 1.6rem); flex-wrap: wrap; justify-content: center;
+}
+.contador-unidad{
+  display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
+  background: linear-gradient(160deg, rgba(61,26,120,0.35), rgba(5,3,15,0.25));
+  border: 1px solid rgba(224,176,255,0.18); border-radius: 18px;
+  padding: 1.1rem 1rem; min-width: 78px; backdrop-filter: blur(6px);
+  box-shadow: 0 0 22px rgba(61,26,120,0.25);
+}
+.numero{
+  font-family: var(--display); font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 700;
+  color: var(--blanco-suave); line-height: 1;
+  text-shadow: 0 0 18px rgba(255,143,184,0.5);
+}
+.etiqueta{ font-size: 0.68rem; letter-spacing: 0.1em; color: var(--lila); opacity: 0.8; text-transform: uppercase; }
+.contador-nota{
+  font-family: var(--display); font-style: italic; margin-top: 2rem; opacity: 0.75; max-width: 32ch;
+}
+
+/* ============================================================
+   PLANETAS
+   ============================================================ */
+.planetas-grid{
+  display: flex; gap: clamp(2rem, 6vw, 5rem); flex-wrap: wrap; justify-content: center; align-items: flex-start;
+}
+
+.planeta{
+  background: none; border: none; cursor: pointer; color: inherit;
+  display: flex; flex-direction: column; align-items: center; gap: 1rem;
+  width: 170px; position: relative; padding: 1rem;
+  transition: transform 0.4s ease;
+}
+.planeta:hover{ transform: translateY(-10px); }
+.planeta:focus-visible{ outline: 2px solid var(--rosa); outline-offset: 6px; border-radius: 20px; }
+
+.planeta-esfera{
+  position: relative; width: 100px; height: 100px; border-radius: 50%;
+  display: block; animation: flotar-planeta 7s ease-in-out infinite;
+}
+.esfera-1{ background: radial-gradient(circle at 32% 28%, #fff, var(--rosa) 45%, #7a2c52 95%); box-shadow: var(--sombra-glow-rosa), inset -10px -10px 25px rgba(0,0,0,0.35); }
+.esfera-2{ background: radial-gradient(circle at 32% 28%, #fff, var(--dorado) 40%, #b5832f 95%); box-shadow: var(--sombra-glow-dorado), inset -10px -10px 25px rgba(0,0,0,0.3); animation-delay: 1.2s; }
+.esfera-3{ background: radial-gradient(circle at 32% 28%, #fff, var(--lila) 42%, var(--violeta) 95%); box-shadow: var(--sombra-glow-lila), inset -10px -10px 25px rgba(0,0,0,0.35); animation-delay: 2.4s; }
+
+@keyframes flotar-planeta{
+  0%,100%{ transform: translateY(0) rotate(0deg); }
+  50%{ transform: translateY(-12px) rotate(4deg); }
+}
+
+.planeta-brillo{
+  position: absolute; top: 10%; left: 18%; width: 35%; height: 25%; border-radius: 50%;
+  background: rgba(255,255,255,0.55); filter: blur(4px);
+}
+
+.planeta-anillo{
+  position: absolute; top: 52%; left: 50%; width: 150px; height: 38px;
+  border: 2px solid rgba(255,143,184,0.55); border-radius: 50%;
+  transform: translate(-50%,-50%) rotate(-18deg);
+  pointer-events: none;
+}
+.planeta-anillo-3{ border-color: rgba(224,176,255,0.55); width: 145px; height: 34px; }
+
+.planeta-emoji{ font-size: 1.6rem; margin-top: -0.3rem; }
+.planeta-nombre{
+  font-family: var(--display); font-size: 1.15rem; font-weight: 600; letter-spacing: 0.02em;
+}
+
+/* ============================================================
+   BOTÓN SECRETO
+   ============================================================ */
+#secreto-section{ padding-bottom: 8rem; }
+#boton-secreto{
+  font-family: var(--cuerpo); font-weight: 600; font-size: 1rem; letter-spacing: 0.04em;
+  color: var(--vacio); background: linear-gradient(120deg, var(--dorado), var(--rosa));
+  border: none; border-radius: 999px; padding: 1rem 2.2rem; cursor: pointer;
+  box-shadow: 0 0 35px rgba(255,233,168,0.45);
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  animation: pulso-secreto 3s ease-in-out infinite;
+}
+#boton-secreto:hover{ transform: scale(1.06); box-shadow: 0 0 55px rgba(255,233,168,0.65); }
+.estrella-secreta-icono{ animation: girar-estrella 4s linear infinite; display: inline-block; }
+@keyframes girar-estrella{ from{ transform: rotate(0deg); } to{ transform: rotate(360deg); } }
+@keyframes pulso-secreto{
+  0%,100%{ box-shadow: 0 0 35px rgba(255,233,168,0.45); }
+  50%{ box-shadow: 0 0 55px rgba(255,233,168,0.7); }
+}
+
+/* ---------- footer ---------- */
+#footer{
+  text-align: center; padding: 3rem 1rem 4rem; font-family: var(--display); font-style: italic;
+  color: var(--lila); opacity: 0.6; font-size: 0.95rem; position: relative; z-index: 3;
+}
+
+/* ============================================================
+   MODALES
+   ============================================================ */
+.modal-overlay{
+  position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center;
+  background: rgba(2,1,8,0.82); backdrop-filter: blur(10px);
+  opacity: 0; visibility: hidden; transition: opacity 0.4s ease, visibility 0.4s ease;
+  padding: 1.5rem;
+}
+.modal-overlay.activo{ opacity: 1; visibility: visible; }
+
+.modal-caja{
+  position: relative; max-width: 480px; width: 100%; max-height: 88vh; overflow-y: auto;
+  background: linear-gradient(165deg, rgba(21,10,46,0.92), rgba(5,3,15,0.96));
+  border: 1px solid rgba(224,176,255,0.25); border-radius: 26px;
+  padding: 2.6rem 2rem 2.2rem; text-align: center;
+  box-shadow: 0 0 60px rgba(107,63,184,0.4);
+  transform: scale(0.85) translateY(30px); opacity: 0;
+  transition: transform 0.5s cubic-bezier(0.34,1.56,0.64,1), opacity 0.4s ease;
+}
+.modal-overlay.activo .modal-caja{ transform: scale(1) translateY(0); opacity: 1; }
+
+.modal-cerrar{
+  position: absolute; top: 1rem; right: 1.1rem; background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(224,176,255,0.3); color: var(--blanco-suave); width: 34px; height: 34px;
+  border-radius: 50%; cursor: pointer; font-size: 0.95rem; line-height: 1;
+  transition: background 0.25s ease, transform 0.25s ease; z-index: 5;
+}
+.modal-cerrar:hover{ background: rgba(255,143,184,0.3); transform: rotate(90deg); }
+
+.modal-eyebrow{
+  font-size: 0.72rem; letter-spacing: 0.18em; color: var(--lila); opacity: 0.7; margin-bottom: 0.4rem;
+}
+.modal-titulo{
+  font-family: var(--display); font-size: 1.9rem; font-weight: 600; margin-bottom: 1.4rem;
+  background: linear-gradient(120deg, var(--blanco-suave), var(--rosa));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+/* ----- Modal foto ----- */
+.marco-foto{
+  position: relative; border-radius: 18px; padding: 5px;
+  background: linear-gradient(135deg, var(--dorado), var(--rosa), var(--lila), var(--dorado));
+  background-size: 300% 300%; animation: girar-marco 6s linear infinite;
+  box-shadow: 0 0 40px rgba(255,143,184,0.4); margin-bottom: 1.2rem;
+}
+@keyframes girar-marco{
+  0%{ background-position: 0% 50%; } 100%{ background-position: 300% 50%; }
+}
+.marco-foto img{
+  display: block; width: 100%; border-radius: 14px; object-fit: cover; max-height: 60vh;
+  animation: aparicion-imagen 0.9s ease 0.15s both;
+}
+@keyframes aparicion-imagen{
+  from{ opacity: 0; transform: scale(0.92); filter: blur(6px); }
+  to{ opacity: 1; transform: scale(1); filter: blur(0); }
+}
+.modal-pie{ font-family: var(--display); font-style: italic; opacity: 0.75; font-size: 0.95rem; }
+
+/* ----- Modal carta ----- */
+.modal-carta-caja{ max-width: 540px; background: transparent; border: none; box-shadow: none; padding: 0; overflow: visible; }
+.carta-3d{ position: relative; }
+.carta-sobre{
+  position: relative; width: 100%; max-width: 460px; margin: 0 auto; height: 0; padding-bottom: 60%;
+  background: linear-gradient(160deg, var(--violeta), var(--nebulosa));
+  border-radius: 14px; box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+  animation: ocultar-sobre 0.1s ease 0.9s forwards;
+}
+.sobre-solapa{
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  background: linear-gradient(135deg, var(--violeta-claro), var(--violeta));
+  clip-path: polygon(0 0, 50% 55%, 100% 0);
+  transform-origin: top; animation: abrir-solapa 1s ease 0.3s forwards;
+  border-radius: 14px 14px 0 0;
+}
+@keyframes abrir-solapa{
+  from{ transform: rotateX(0deg); } to{ transform: rotateX(180deg); }
+}
+.sobre-sello{
+  position: absolute; top: 38%; left: 50%; transform: translate(-50%,-50%);
+  width: 46px; height: 46px; background: radial-gradient(circle, var(--rosa), #a13a5e);
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 1.3rem; box-shadow: 0 0 20px rgba(255,143,184,0.6); z-index: 3;
+  animation: encogerse-sello 0.6s ease 0.7s forwards;
+}
+@keyframes encogerse-sello{ to{ transform: translate(-50%,-50%) scale(0); opacity: 0; } }
+@keyframes ocultar-sobre{ to{ height: 0; padding: 0; margin: 0; overflow: hidden; opacity: 0; } }
+
+.carta-papel{
+  background: linear-gradient(165deg, rgba(21,10,46,0.95), rgba(5,3,15,0.97));
+  border: 1px solid rgba(224,176,255,0.25); border-radius: 20px;
+  padding: 2.6rem 2.2rem; box-shadow: 0 0 60px rgba(107,63,184,0.4);
+  opacity: 0; transform: translateY(20px) scale(0.96);
+  animation: aparicion-carta 0.8s ease 1.1s forwards;
+  max-height: 75vh; overflow-y: auto;
+}
+@keyframes aparicion-carta{
+  to{ opacity: 1; transform: translateY(0) scale(1); }
+}
+.carta-texto{
+  font-family: var(--display); font-size: 1.18rem; line-height: 1.75; color: var(--blanco-suave);
+  margin-bottom: 1.4rem;
+}
+.carta-firma{ font-family: var(--display); font-style: italic; font-size: 1.1rem; color: var(--rosa); text-align: right; }
+
+/* ----- Modal canción ----- */
+.disco-vinilo{
+  width: 150px; height: 150px; margin: 0.5rem auto 1.6rem; border-radius: 50%; position: relative;
+  background: repeating-radial-gradient(circle, #0c0816 0 4px, #1a1230 4px 8px);
+  box-shadow: 0 0 40px rgba(224,176,255,0.3), inset 0 0 20px rgba(0,0,0,0.6);
+  animation-name: girar-disco; animation-duration: 6s; animation-timing-function: linear;
+  animation-iteration-count: infinite; animation-play-state: paused;
+}
+.disco-vinilo.girando{ animation-play-state: running; }
+@keyframes girar-disco{ from{ transform: rotate(0deg); } to{ transform: rotate(360deg); } }
+.disco-centro{
+  position: absolute; top: 50%; left: 50%; width: 36px; height: 36px; border-radius: 50%;
+  transform: translate(-50%,-50%); background: radial-gradient(circle at 35% 30%, var(--rosa), var(--violeta));
+}
+.disco-brillo{
+  position: absolute; top: 8%; left: 18%; width: 30%; height: 18%; border-radius: 50%;
+  background: rgba(255,255,255,0.25); filter: blur(3px);
+}
+
+.ondas-musicales{
+  display: flex; align-items: center; justify-content: center; gap: 4px; height: 36px; margin-bottom: 1.6rem;
+}
+.ondas-musicales span{
+  width: 4px; height: 6px; border-radius: 2px;
+  background: linear-gradient(to top, var(--violeta-claro), var(--rosa));
+  animation: onda-quieta 0s; transform-origin: bottom;
+}
+.ondas-musicales.activas span{
+  animation-name: onda-musica; animation-duration: 1s; animation-iteration-count: infinite; animation-timing-function: ease-in-out;
+}
+.ondas-musicales span:nth-child(1){ animation-delay: 0s; }
+.ondas-musicales span:nth-child(2){ animation-delay: 0.1s; }
+.ondas-musicales span:nth-child(3){ animation-delay: 0.2s; }
+.ondas-musicales span:nth-child(4){ animation-delay: 0.3s; }
+.ondas-musicales span:nth-child(5){ animation-delay: 0.4s; }
+.ondas-musicales span:nth-child(6){ animation-delay: 0.5s; }
+.ondas-musicales span:nth-child(7){ animation-delay: 0.4s; }
+.ondas-musicales span:nth-child(8){ animation-delay: 0.3s; }
+.ondas-musicales span:nth-child(9){ animation-delay: 0.2s; }
+.ondas-musicales span:nth-child(10){ animation-delay: 0.1s; }
+@keyframes onda-musica{
+  0%,100%{ height: 6px; } 50%{ height: 32px; }
+}
+
+.reproductor-controles{ display: flex; flex-direction: column; gap: 1.1rem; align-items: center; }
+#btn-play-pause{
+  width: 58px; height: 58px; border-radius: 50%; border: none; cursor: pointer;
+  background: linear-gradient(135deg, var(--rosa), var(--violeta-claro)); color: var(--vacio);
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: var(--sombra-glow-rosa); transition: transform 0.25s ease;
+}
+#btn-play-pause:hover{ transform: scale(1.08); }
+
+.barra-progreso-contenedor{ display: flex; align-items: center; gap: 0.6rem; width: 100%; max-width: 320px; }
+.tiempo-texto{ font-size: 0.75rem; color: var(--lila); min-width: 34px; }
+
+input[type="range"]{
+  -webkit-appearance: none; appearance: none; height: 4px; border-radius: 2px; flex: 1;
+  background: rgba(224,176,255,0.2); cursor: pointer; outline: none;
+}
+input[type="range"]::-webkit-slider-thumb{
+  -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%;
+  background: var(--rosa); box-shadow: 0 0 8px rgba(255,143,184,0.8); cursor: pointer;
+}
+input[type="range"]::-moz-range-thumb{
+  width: 14px; height: 14px; border-radius: 50%; border: none;
+  background: var(--rosa); box-shadow: 0 0 8px rgba(255,143,184,0.8); cursor: pointer;
+}
+.volumen-contenedor{ display: flex; align-items: center; gap: 0.6rem; width: 100%; max-width: 180px; }
+#icono-volumen{ font-size: 1rem; }
+
+/* ============================================================
+   PANTALLA SECRETA
+   ============================================================ */
+.modal-secreta{
+  background: radial-gradient(ellipse at 50% 40%, rgba(61,26,120,0.55), rgba(2,1,8,0.95));
+}
+.modal-cerrar-secreta{ z-index: 10; background: rgba(255,255,255,0.12); }
+
+#fuegos-artificiales{ position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.chispa{
+  position: absolute; width: 6px; height: 6px; border-radius: 50%;
+  animation: explotar-chispa 1.1s ease-out forwards;
+}
+@keyframes explotar-chispa{
+  0%{ transform: translate(0,0) scale(1); opacity: 1; }
+  100%{ transform: translate(var(--tx), var(--ty)) scale(0.2); opacity: 0; }
+}
+
+.secreto-contenido{
+  position: relative; z-index: 2; text-align: center; max-width: 460px; padding: 1.5rem;
+  display: flex; flex-direction: column; align-items: center;
+}
+.marco-foto-secreta{
+  width: 220px; margin: 0.8rem auto 1.6rem;
+  background: linear-gradient(135deg, var(--dorado), var(--rosa), var(--lila), var(--dorado));
+}
+.marco-foto-secreta img{ aspect-ratio: 1/1; object-fit: cover; }
+
+.secreto-mensaje{
+  font-family: var(--display); font-weight: 700; font-size: clamp(1.6rem, 5vw, 2.4rem);
+  line-height: 1.3;
+  background: linear-gradient(120deg, var(--dorado), var(--rosa) 60%, var(--lila));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: aparicion-suave 1s ease 0.3s both;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 720px){
+  section{ padding: 4.5rem 1.2rem; }
+  .planetas-grid{ gap: 2.4rem; }
+  .planeta{ width: 140px; }
+  .planeta-esfera{ width: 84px; height: 84px; }
+  .constelaciones{ gap: 1.5rem; }
+  .constelacion{ width: 200px; height: 90px; }
+  .estrella-binaria{ width: 170px; height: 170px; }
+  .cuerpo{ width: 52px; height: 52px; font-size: 1.15rem; }
+  @keyframes orbitar-k{
+    0%{ transform: rotate(0deg) translateX(75px) rotate(0deg); }
+    100%{ transform: rotate(360deg) translateX(75px) rotate(-360deg); }
+  }
+  @keyframes orbitar-a{
+    0%{ transform: rotate(180deg) translateX(75px) rotate(-180deg); }
+    100%{ transform: rotate(540deg) translateX(75px) rotate(-540deg); }
+  }
+  .contador-unidad{ min-width: 64px; padding: 0.85rem 0.7rem; }
+}
+
+@media (max-width: 420px){
+  .planetas-grid{ gap: 1.8rem 1.2rem; }
+  .planeta{ width: 42%; }
+  .modal-caja{ padding: 2.2rem 1.3rem 1.8rem; }
+}
